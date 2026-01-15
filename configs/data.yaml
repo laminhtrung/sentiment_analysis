@@ -1,0 +1,4 @@
+# Dataset JSONL format (one per line):
+# {"id":"abc1","target":"...","contexts":["...","..."],"label":2}
+#
+# label: 0=neg, 1=neu, 2=pos

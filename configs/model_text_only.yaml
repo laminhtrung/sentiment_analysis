@@ -1,0 +1,38 @@
+seed: 42
+
+data:
+  train_path: data/splited/train.json
+  dev_path: data/splited/val.json
+  test_path: data/splited/test.jsonl
+  label_names: ["neg", "neu", "pos"]   # map: 0=neg,1=neu,2=pos
+  max_ctx: 16
+  max_len_target: 64
+  max_len_ctx: 32
+
+model:
+  encoder_name: vinai/phobert-base
+  dropout: 0.1
+  num_classes: 3
+  num_heads: 8
+  use_vae: true
+  latent_dim: 128
+  use_recon: true
+  recon_loss: mse   # mse or cosine
+
+train:
+  epochs: 15
+  batch_size: 64
+  lr: 5.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.06
+  max_grad_norm: 1.0
+  amp: true
+
+  alpha_kl_max: 0.05
+  kl_warmup_epochs: 3
+  gamma_rec: 1.0
+
+  eval_every: 1
+  save_dir: outputs/checkpoints
+  log_dir: outputs/logs
+  metric_for_best: f1_macro
